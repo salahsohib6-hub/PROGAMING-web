@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" role="presentation">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080312"/>
+      <stop offset="0.42" stop-color="#120725"/>
+      <stop offset="0.72" stop-color="#170a2e"/>
+      <stop offset="1" stop-color="#07020f"/>
+    </linearGradient>
+    <radialGradient id="glowPurple" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#a855f7" stop-opacity="0.62"/>
+      <stop offset="0.5" stop-color="#7c3aed" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowPink" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#e879f9" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#e879f9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a0c30"/>
+      <stop offset="0.45" stop-color="#0c0618"/>
+      <stop offset="1" stop-color="#05020b"/>
+    </linearGradient>
+    <linearGradient id="hoodRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c084fc" stop-opacity="0.9"/>
+      <stop offset="0.45" stop-color="#8b5cf6" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="mask" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#241536"/>
+      <stop offset="0.5" stop-color="#0d0717"/>
+      <stop offset="1" stop-color="#05020b"/>
+    </linearGradient>
+    <linearGradient id="maskRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e9d5ff" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#a855f7" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#6d28d9" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="padBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a1547"/>
+      <stop offset="0.55" stop-color="#120825"/>
+      <stop offset="1" stop-color="#07030f"/>
+    </linearGradient>
+    <linearGradient id="padRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0abfc"/>
+      <stop offset="0.5" stop-color="#a855f7"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a855f7" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="floorLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a855f7" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#c084fc" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#e879f9" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur18" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="blur38" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="38"/>
+    </filter>
+    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <ellipse cx="350" cy="330" rx="430" ry="430" fill="url(#glowPurple)"/>
+  <ellipse cx="880" cy="560" rx="420" ry="360" fill="url(#glowPink)"/>
+  <path d="M210 0 L390 900 L120 900 Z" fill="url(#beam)" opacity="0.55"/>
+  <path d="M760 0 L640 900 L930 900 Z" fill="url(#beam)" opacity="0.4"/>
+
+  <!-- Arena ring -->
+  <g opacity="0.55" fill="none" stroke="#a855f7">
+    <circle cx="380" cy="430" r="300" stroke-opacity="0.18"/>
+    <circle cx="380" cy="430" r="352" stroke-opacity="0.1" stroke-dasharray="3 14"/>
+    <path d="M92 430h576M380 142v576" stroke-opacity="0.06"/>
+    <path d="M130 180 L630 680 M630 180 L130 680" stroke-opacity="0.05"/>
+  </g>
+
+  <!-- Smoke -->
+  <g filter="url(#blur38)" opacity="0.5">
+    <ellipse cx="270" cy="660" rx="260" ry="120" fill="#7c3aed"/>
+    <ellipse cx="520" cy="720" rx="300" ry="130" fill="#4c1d95"/>
+    <ellipse cx="820" cy="470" rx="240" ry="180" fill="#86198f" opacity="0.5"/>
+  </g>
+
+  <!-- Hooded figure -->
+  <g>
+    <!-- shoulders / hood silhouette -->
+    <path d="M394 116c-62 4-112 54-136 128-22 68-30 154-48 238-15 70-34 128-60 188-18 42 0 82 46 92 52 11 112-4 168-22 26-9 42-12 58-12s32 3 58 12c56 18 116 33 168 22 46-10 64-50 46-92-26-60-45-118-60-188-18-84-26-170-48-238-24-74-74-124-136-128z" fill="url(#hood)"/>
+    <path d="M394 116c-62 4-112 54-136 128-22 68-30 154-48 238-15 70-34 128-60 188-18 42 0 82 46 92 52 11 112-4 168-22 26-9 42-12 58-12" fill="none" stroke="url(#hoodRim)" stroke-width="3"/>
+    <path d="M508 216c42 22 62 80 72 150 12 82 14 178 34 258 14 56 30 96 46 126" fill="none" stroke="#c084fc" stroke-opacity="0.28" stroke-width="2"/>
+
+    <!-- inner hood -->
+    <path d="M394 190c-56 0-98 48-104 112-4 40 7 80 28 106 19 24 46 38 76 38s57-14 76-38c21-26 32-66 28-106-6-64-48-112-104-112z" fill="#040109"/>
+    <path d="M394 190c-56 0-98 48-104 112-4 40 7 80 28 106 19 24 46 38 76 38" fill="none" stroke="url(#hoodRim)" stroke-width="4" filter="url(#softGlow)"/>
+    <path d="M394 190c56 0 98 48 104 112 4 40-7 80-28 106" fill="none" stroke="#7c3aed" stroke-opacity="0.35" stroke-width="2"/>
+
+    <!-- neck / chest shadow -->
+    <path d="M320 436c22 32 46 50 74 50s52-18 74-50l50 46c-30 58-70 88-124 88s-94-30-124-88z" fill="#07030f"/>
+    <!-- hoodie chest + drawstrings -->
+    <path d="M330 486c20 28 42 42 64 42s44-14 64-42l52 40-22 54H300l-22-54z" fill="#0b0616"/>
+    <path d="M394 528v86" stroke="#a855f7" stroke-opacity="0.25" stroke-width="2"/>
+    <path d="M362 506c-2 24-8 42-18 58M426 506c2 24 8 42 18 58" fill="none" stroke="#c084fc" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="344" cy="566" r="4" fill="#c084fc"/>
+    <circle cx="444" cy="566" r="4" fill="#c084fc"/>
+
+    <!-- mask -->
+    <path d="M346 262c13-18 30-27 48-27s35 9 48 27c12 17 19 43 19 70 0 37-27 61-67 61s-67-24-67-61c0-27 7-53 19-70z" fill="url(#mask)" stroke="#2b1748" stroke-width="2"/>
+    <path d="M346 262c13-18 30-27 48-27s35 9 48 27c12 17 19 43 19 70 0 37-27 61-67 61" fill="none" stroke="url(#maskRim)" stroke-width="2.5"/>
+    <!-- forehead plate -->
+    <path d="M356 266c10-13 23-20 38-20s28 7 38 20l-9 14c-8-8-18-12-29-12s-21 4-29 12z" fill="#1b0f2e" stroke="#a855f7" stroke-opacity="0.4"/>
+    <!-- cheek plates -->
+    <path d="M330 318c8 4 16 6 24 6M458 318c-8 4-16 6-24 6" stroke="#a855f7" stroke-opacity="0.45" stroke-width="2" fill="none"/>
+    <path d="M352 382c14 6 70 6 84 0l-7 14c-16 7-54 7-70 0z" fill="#05020b" stroke="#a855f7" stroke-opacity="0.35"/>
+    <path d="M360 372h68M366 388h56" stroke="#7c3aed" stroke-opacity="0.35" stroke-width="1.5"/>
+
+    <!-- glowing eyes -->
+    <g filter="url(#softGlow)">
+      <path d="M354 320c8-8 19-12 30-10l-3 14c-8-1-15 2-21 7z" fill="#e879f9"/>
+      <path d="M434 320c-8-8-19-12-30-10l3 14c8-1 15 2 21 7z" fill="#e879f9"/>
+      <path d="M354 320c8-8 19-12 30-10l-3 14c-8-1-15 2-21 7z" fill="#f5d0fe" opacity="0.8"/>
+      <path d="M434 320c-8-8-19-12-30-10l3 14c8-1 15 2 21 7z" fill="#f5d0fe" opacity="0.8"/>
+    </g>
+    <!-- nose bridge -->
+    <path d="M394 330v26l-10 8h20z" fill="#0a0514" stroke="#7c3aed" stroke-opacity="0.4"/>
+
+    <!-- hood folds -->
+    <g fill="none" stroke="#a855f7" stroke-opacity="0.22" stroke-width="2">
+      <path d="M304 242c-22 40-26 94-14 144"/>
+      <path d="M484 242c22 40 26 94 14 144"/>
+      <path d="M286 520c22 34 54 54 108 54s86-20 108-54"/>
+      <path d="M270 610c34 26 78 40 124 40s90-14 124-40"/>
+      <path d="M238 566c-14 32-22 68-20 104"/>
+      <path d="M550 566c14 32 22 68 20 104"/>
+    </g>
+
+    <!-- shoulder / fabric highlights -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M236 534c-18 46-26 100-16 148 8 38 30 66 62 82" stroke="#c084fc" stroke-opacity="0.55" stroke-width="4"/>
+      <path d="M552 534c18 46 26 100 16 148-8 38-30 66-62 82" stroke="#7c3aed" stroke-opacity="0.45" stroke-width="3"/>
+      <path d="M250 500c38 24 88 38 144 38s106-14 144-38" stroke="#a855f7" stroke-opacity="0.22" stroke-width="2"/>
+      <path d="M210 640c46 34 110 52 184 52s138-18 184-52" stroke="#c084fc" stroke-opacity="0.2" stroke-width="2"/>
+      <path d="M286 478c-20 26-30 58-30 92M502 478c20 26 30 58 30 92" stroke="#7c3aed" stroke-opacity="0.3" stroke-width="2"/>
+    </g>
+
+    <!-- ground glow -->
+    <ellipse cx="394" cy="786" rx="220" ry="34" fill="#7c3aed" opacity="0.28" filter="url(#blur18)"/>
+
+    <!-- arms -->
+    <path d="M244 570c-18 34-24 82-10 128 10 32 30 54 58 64l34-42c-20-12-34-34-38-62-4-26 2-50 14-70z" fill="url(#hood)"/>
+    <path d="M544 570c18 34 24 82 10 128-10 32-30 54-58 64l-34-42c20-12 34-34 38-62 4-26-2-50-14-70z" fill="url(#hood)"/>
+    <path d="M250 590c-10 34-8 76 6 108" fill="none" stroke="#a855f7" stroke-opacity="0.35" stroke-width="2"/>
+    <path d="M538 590c10 34 8 76-6 108" fill="none" stroke="#a855f7" stroke-opacity="0.35" stroke-width="2"/>
+
+    <!-- hands -->
+    <ellipse cx="322" cy="700" rx="34" ry="24" fill="#0a0514" stroke="#a855f7" stroke-opacity="0.35" stroke-width="2"/>
+    <ellipse cx="466" cy="700" rx="34" ry="24" fill="#0a0514" stroke="#a855f7" stroke-opacity="0.35" stroke-width="2"/>
+
+    <!-- controller -->
+    <g filter="url(#softGlow)">
+      <path d="M314 664h160c16 0 28 12 30 30l4 26c3 20-16 34-33 24l-26-16c-8-5-18-8-28-8h-52c-10 0-20 3-28 8l-26 16c-17 10-36-4-33-24l4-26c2-18 14-30 30-30z" fill="url(#padBody)" stroke="url(#padRim)" stroke-width="3"/>
+      <!-- dpad -->
+      <path d="M348 690h14v-14h12v14h14v12h-14v14h-12v-14h-14z" fill="#d8b4fe" opacity="0.9"/>
+      <!-- buttons -->
+      <circle cx="438" cy="686" r="6" fill="#e879f9"/>
+      <circle cx="454" cy="700" r="6" fill="#a855f7"/>
+      <circle cx="422" cy="700" r="6" fill="#c084fc"/>
+      <circle cx="438" cy="714" r="6" fill="#f0abfc"/>
+      <!-- sticks -->
+      <circle cx="374" cy="716" r="10" fill="#0a0514" stroke="#c084fc" stroke-width="2"/>
+      <circle cx="414" cy="716" r="10" fill="#0a0514" stroke="#c084fc" stroke-width="2"/>
+      <!-- center lights -->
+      <rect x="382" y="678" width="22" height="6" rx="3" fill="#a855f7" opacity="0.8"/>
+    </g>
+
+    <!-- rim light on shoulders -->
+    <path d="M236 750c44 18 96 28 158 28s114-10 158-28" fill="none" stroke="#c084fc" stroke-opacity="0.3" stroke-width="3"/>
+  </g>
+
+  <!-- energy wisps -->
+  <g fill="none" stroke="url(#padRim)" stroke-linecap="round">
+    <path d="M170 420c-40 50-48 120-24 180 14 34 36 60 66 78" stroke-width="2" opacity="0.35"/>
+    <path d="M590 390c36 30 58 72 62 122 4 44-8 84-32 118" stroke-width="1.6" opacity="0.25"/>
+  </g>
+
+  <!-- Particles -->
+  <g fill="#e9d5ff">
+    <circle cx="154" cy="214" r="3" opacity="0.8"/>
+    <circle cx="704" cy="180" r="2.4" opacity="0.65"/>
+    <circle cx="816" cy="320" r="3.2" opacity="0.5"/>
+    <circle cx="646" cy="520" r="2" opacity="0.6"/>
+    <circle cx="206" cy="540" r="2.2" opacity="0.5"/>
+    <circle cx="932" cy="210" r="2" opacity="0.55"/>
+    <circle cx="1006" cy="620" r="2.6" opacity="0.35"/>
+    <circle cx="760" cy="760" r="2" opacity="0.4"/>
+  </g>
+  <g fill="#f0abfc">
+    <path d="M700 250l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" opacity="0.55"/>
+    <path d="M850 430l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" opacity="0.35"/>
+    <path d="M190 320l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" opacity="0.4"/>
+  </g>
+
+  <!-- Floor grid -->
+  <g opacity="0.28" stroke="url(#floorLine)" stroke-width="1">
+    <path d="M0 900 L430 690 L770 690 L1200 900"/>
+    <path d="M0 900 L520 690"/>
+    <path d="M1200 900 L680 690"/>
+    <path d="M0 900 L600 690"/>
+    <path d="M1200 900 L600 690"/>
+    <path d="M240 900 L560 690"/>
+    <path d="M960 900 L640 690"/>
+  </g>
+  <rect y="690" width="1200" height="210" fill="url(#bg)" opacity="0.25"/>
+</svg>

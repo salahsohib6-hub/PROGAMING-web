@@ -1,0 +1,14 @@
+{
+  "name": "PROGAMING",
+  "short_name": "PROGAMING",
+  "description": "متجر شحن الألعاب - Game Top-Up Store",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#05050d",
+  "theme_color": "#05050d",
+  "dir": "auto",
+  "lang": "ar",
+  "icons": [
+    { "src": "./logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
