@@ -4,11 +4,13 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="./logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#05050d" />
+    <meta name="theme-color" content="#04010a" />
     <meta name="description" content="PROGAMING - متجر شحن الألعاب في ليبيا: PUBG, Free Fire, Mobile Legends, Roblox, Google Play, PlayStation, Xbox, Steam" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+    <link rel="preload" as="image" href="./splash-port.webp" media="(orientation: portrait)" />
+    <link rel="preload" as="image" href="./splash-land.webp" media="(orientation: landscape)" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -20,10 +22,104 @@
       rel="stylesheet"
     />
     <title>PROGAMING | متجر شحن الألعاب</title>
-    <script type="module" crossorigin src="./assets/index-Cwysw6NW.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BY_X00bj.css">
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #04010a;
+      }
+      #boot-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        background: radial-gradient(circle at 50% 36%, #1b0d47 0%, #0a0420 55%, #04010a 100%);
+        opacity: 1;
+        transition: opacity 0.5s ease, visibility 0.5s ease;
+      }
+      #boot-splash .boot-art {
+        position: absolute;
+        inset: 0;
+        display: block;
+      }
+      #boot-splash .boot-art img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        -o-object-fit: cover;
+           object-fit: cover;
+        -o-object-position: center;
+           object-position: center;
+      }
+      #boot-splash .boot-bar {
+        position: relative;
+        z-index: 2;
+        align-self: end;
+        justify-self: center;
+        margin-bottom: max(3.2vh, 16px);
+        width: min(210px, 46vw);
+        height: 4px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14);
+        overflow: hidden;
+        box-shadow: 0 0 22px rgba(168, 85, 247, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      }
+      #boot-splash .boot-bar::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 42%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #22d3ee, #8b5cf6 50%, #e879f9);
+        animation: boot-slide 1.15s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+      }
+      #boot-splash.is-done {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      @keyframes boot-slide {
+        from {
+          transform: translateX(-110%);
+        }
+        to {
+          transform: translateX(255%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot-splash .boot-bar::after {
+          animation: none;
+          width: 100%;
+          opacity: 0.85;
+        }
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-BCqDsF8n.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bdi_nJgp.css">
   </head>
   <body>
+    <div id="boot-splash" role="status" aria-label="PROGAMING">
+      <picture class="boot-art">
+        <source media="(orientation: landscape)" srcset="./splash-land.webp" />
+        <img src="./splash-port.webp" alt="" />
+      </picture>
+      <span class="boot-bar"></span>
+    </div>
     <div id="root"></div>
+    <script>
+      setTimeout(function () {
+        var b = document.getElementById('boot-splash');
+        if (b) {
+          b.classList.add('is-done');
+          setTimeout(function () {
+            if (b.parentNode) b.parentNode.removeChild(b);
+          }, 600);
+        }
+      }, 9000);
+    </script>
   </body>
 </html>
